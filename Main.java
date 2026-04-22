@@ -46,12 +46,19 @@ public class Main {
         String[] meets = getMeetsForAge(age);
         List<String> qualified = new ArrayList<>();
         for (String meet : meets) {
-            String ag = (meet.equals("SECTIONALS") || meet.equals("GULF SENIOR")) ? "OPEN" : ageGroup;
-            String key = meet + "_" + ag + "_" + gender + "_" + course + "_" + event;
-            if (standards.containsKey(key) && userTime <= standards.get(key)) {
-                qualified.add(meet);
+            String ag;
+            if (meet.equals("SECTIONALS") || meet.equals("GULF SENIOR") || meet.equals("JR NATIONALS") || meet.equals("US OPEN")) {
+                ag = "OPEN";
+            } else if (meet.equals("FUTURES") || meet.equals("US NATIONALS")) {
+                ag = age <= 18 ? "18U" : "19O";
+            } else {
+                ag = ageGroup;
             }
-        }
+    String key = meet + "_" + ag + "_" + gender + "_" + course + "_" + event;
+    if (standards.containsKey(key) && userTime <= standards.get(key)) {
+        qualified.add(meet);
+    }
+}
 
         if (qualified.isEmpty()) {
             System.out.println("No meet qualifications achieved.");
@@ -63,9 +70,12 @@ public class Main {
     }
 
     static String[] getMeetsForAge(int age) {
-        if (age <= 14) return new String[]{"GULF AG", "TAGS", "SECTIONALS"};
-        else return new String[]{"SECTIONALS"};
+    if (age <= 14) {
+        return new String[]{"GULF AG", "TAGS", "SECTIONALS", "GULF SENIOR", "FUTURES", "JR NATIONALS", "US NATIONALS", "US OPEN"};
+    } else {
+        return new String[]{"GULF SENIOR", "SECTIONALS", "FUTURES", "JR NATIONALS", "US NATIONALS", "US OPEN"};
     }
+}
 
     static String getAgeGroup(int age) {
         if (age <= 10) return "10U";
